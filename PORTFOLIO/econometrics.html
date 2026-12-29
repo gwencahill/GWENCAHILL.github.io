@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Insurance &amp; Health Outcomes | Gwen Cahill</title>
+
+    <style>
+        :root {
+            --ink: #172c2a;
+            --muted: #536662;
+            --paper: #f8f7f2;
+            --accent: #155b4e;
+            --line: #d9dfd7;
+            --white: #ffffff;
+            --width: 1080px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 16px/1.65 system-ui, -apple-system,
+                  BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        a {
+            color: var(--accent);
+            text-underline-offset: 4px;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #e79a45;
+            outline-offset: 5px;
+        }
+
+        .wrap {
+            width: min(var(--width), calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        header {
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            font-weight: 750;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: -0.04em;
+            font-size: 1.25rem;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .navlinks a {
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 550;
+        }
+
+        .navlinks a:hover {
+            text-decoration: underline;
+        }
+
+        /* Project introduction */
+
+        .project-hero {
+            padding: 52px 0 42px;
+            max-width: 850px;
+        }
+
+        .back {
+            font-size: 0.92rem;
+            font-weight: 650;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 0.81rem;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            margin: 0 0 12px;
+        }
+
+        .project-hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(2.7rem, 6vw, 4.7rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.055em;
+            margin: 0 0 18px;
+        }
+
+        .intro {
+            max-width: 620px;
+            font-size: 1.18rem;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        /* Technical skill tags */
+
+        .tags {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin: 0 0 20px;
+        }
+
+        .tag {
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 3px 9px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        /* Main project content */
+
+        .page-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            gap: 46px;
+            border-top: 1px solid var(--line);
+            padding: 40px 0 64px;
+        }
+
+        .page-layout h2 {
+            font-family: Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.045em;
+            margin: 0 0 12px;
+        }
+
+        .page-layout p {
+            color: var(--muted);
+            margin: 0 0 28px;
+        }
+
+        /* Project documents */
+
+        .document-box {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 24px;
+            align-self: start;
+        }
+
+        .document-box p {
+            font-size: 0.92rem;
+            margin: 4px 0 16px;
+        }
+
+        /* Buttons */
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: white;
+            border-radius: 5px;
+            border: 1px solid var(--accent);
+            padding: 13px 16px;
+            text-decoration: none;
+            font-weight: 650;
+            font-size: 0.92rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: var(--ink);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: #e3ece6;
+            color: var(--ink);
+        }
+
+        /* Research notice */
+
+        .notice {
+            padding: 15px 18px;
+            background: #e5ece5;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+
+        .footer {
+            padding: 24px 0 36px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .footer a {
+            font-weight: 600;
+        }
+
+        /* Mobile responsiveness */
+
+        @media (max-width: 700px) {
+
+            .wrap {
+                width: calc(100% - 32px);
+            }
+
+            nav {
+                padding: 18px 0;
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .navlinks {
+                width: 100%;
+                gap: 8px 20px;
+            }
+
+            .project-hero {
+                padding: 36px 0 30px;
+            }
+
+            .page-layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 30px 0 44px;
+            }
+
+            .footer {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <nav class="wrap" aria-label="Main navigation">
+
+            <a class="brand" href="index.html">
+                Gwen Cahill.
+            </a>
+
+            <div class="navlinks">
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#skills">Skills</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Project introduction -->
+
+        <section class="project-hero">
+
+            <a class="back" href="index.html#projects">
+                &larr; Back to projects
+            </a>
+
+            <p class="eyebrow">
+                Undergraduate Research · ECON 327
+            </p>
+
+            <h1>Health Insurance &amp; Health Outcomes</h1>
+
+            <p class="intro">
+                An investigation of how insurance coverage relates
+                to self-reported health using IPUMS MEPS data.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Stata</span>
+                <span class="tag">Econometrics</span>
+                <span class="tag">Panel Data</span>
+            </div>
+
+        </section>
+
+        <!-- Main project content -->
+
+        <div class="page-layout">
+
+            <div>
+
+                <section>
+                    <h2>Research Question</h2>
+
+                    <p>
+                        How does self-reported health differ among
+                        adults with private coverage, public coverage,
+                        and no coverage?
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Data and Methodology</h2>
+
+                    <p>
+                        The project uses IPUMS MEPS data,
+                        survey-weighted pooled regression,
+                        individual fixed-effects models, and
+                        comparisons across insurance categories.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Research Paper</h2>
+
+                    <p>
+                        Read the full paper for the research design,
+                        estimates, interpretation, and limitations.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Stata Code</h2>
+
+                    <p>
+                        The accompanying Stata do-file provides
+                        the analytical code used for data preparation,
+                        statistical analysis, regression modeling,
+                        and the generation of research outputs.
+                    </p>
+                </section>
+
+                <div class="notice">
+                    Unpublished undergraduate research;
+                    not peer-reviewed. The underlying IPUMS MEPS
+                    microdata are not included.
+                </div>
+
+            </div>
+
+            <!-- Project documents and download buttons -->
+
+            <aside class="document-box">
+
+                <h2>Project Documents</h2>
+
+                <p>
+                    Research paper and supporting Stata code.
+                </p>
+
+                <!-- Research paper button -->
+
+                <a class="btn"
+                   href="Gwen_Cahill_Econometrics_Paper.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Read Research Paper &#8599;
+                </a>
+
+                <!-- Stata code download button -->
+
+                <a class="btn btn-secondary"
+                   href="Cahill ECON 327 Paper Code.do"
+                   download>
+                    Download Stata Code &#8595;
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="wrap footer">
+
+        <span>&copy; Gwen Cahill</span>
+
+        <a href="index.html#projects">
+            All projects &rarr;
+        </a>
+
+    </footer>
+
+</body>
+
+</html>
